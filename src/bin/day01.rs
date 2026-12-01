@@ -28,27 +28,12 @@ fn main() {
     let input = fs::read_to_string("inputs/day01.txt").expect("missing input file");
 
     let start = Instant::now();
-    println!("Part 1: {}", part1(&input));
-    println!("Time taken: {:?}", start.elapsed());
+    let answer1 = part1(&input);
+    let time1 = start.elapsed();
+    println!("Part 1: {answer1} (took {time1:?})");
 
     let start = Instant::now();
-    println!("Part 2: {}", part2(&input));
-    println!("Time taken: {:?}", start.elapsed());
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    const EXAMPLE: &str = "";
-
-    #[test]
-    fn example_part1() {
-        assert_eq!(part1(EXAMPLE), 0);
-    }
-
-    #[test]
-    fn example_part2() {
-        assert_eq!(part2(EXAMPLE), 0);
-    }
+    let answer2 = part2(&input);
+    let time2 = start.elapsed();
+    println!("Part 2: {answer2} (took {time2:?})");
 }
