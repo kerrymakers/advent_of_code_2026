@@ -1,6 +1,5 @@
 use std::fs;
 use std::time::Instant;
-use std::collections::HashMap;
 
 fn part1(input: &str) -> i64 {
     let mut waypoints: Vec<i64> = input.chars().map(to_num).collect();
@@ -8,12 +7,12 @@ fn part1(input: &str) -> i64 {
 
     waypoints.insert(0,0);
 
-    for i in 0..(waypoints.len() - 1) {
-        if waypoints[i+1] > waypoints[i] {
-            count = count + waypoints[i+1] - waypoints[i];
+    for w in waypoints.windows(2) {
+        if w[1] > w[0] {
+            count += w[1] - w[0];
         }
-        else if waypoints[i] > waypoints[i+1] {
-            count = count + 6 - (waypoints[i] - waypoints[i+1]);
+        else if w[0] > w[1] {
+            count += 6 - (w[0] - w[1]);
         }
         else {
             count += 6;
