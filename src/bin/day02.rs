@@ -15,25 +15,15 @@ fn part1(input: &str) -> i64 {
         else if waypoints[i] > waypoints[i+1] {
             count = count + 6 - (waypoints[i] - waypoints[i+1]);
         }
-        else if waypoints[i] == waypoints[i+1] {
+        else {
             count += 6;
         }
     }
     count
 }
 
-fn part2(input: &str) -> i64 {
-    // count number of each letter
-    let mut waypoints: Vec<char> = input.chars().collect();
-    let mut counts: HashMap<char,i64> = HashMap::new();
-
-    waypoints.insert(0, 'r');
-
-    for &c in &waypoints {
-        *counts.entry(c).or_insert(0) += 1;
-    }
-    println!("{:?}", counts);
-    (counts.values().sum::<i64>()-6) * 6 + 5*5
+fn part2(input: &str) -> usize {
+    (input.len() - 5) * 6 + 25
 }
 
 fn to_num(c:char) -> i64 {
