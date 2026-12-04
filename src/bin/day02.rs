@@ -19,6 +19,8 @@ fn part1(input: &str) -> i64 {
         }
     }
     count
+
+    
 }
 
 fn part2(input: &str) -> usize {
