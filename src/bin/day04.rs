@@ -2,34 +2,23 @@ use std::fs;
 use std::time::Instant;
 
 fn part1(input: &str) -> usize {
-    //loop through each line
-    //loop through size of repeat from 1 to length of string
-    //check if all sets match 
-
     let barcodes: Vec<Vec<char>> = input
     .lines()
     .map(|line| line.chars().collect())
     .collect();
-
     let mut total: usize = 0;
-
     for code in barcodes {
         total += shortest(code);
     }
     total
 }
 
-// [r,g,b]
-// [r,?,b]
-
 fn part2(input: &str) -> usize {
     let barcodes: Vec<Vec<char>> = input
     .lines()
     .map(|line| line.chars().collect())
     .collect();
-
     let code: Vec<char> = barcodes.iter().flatten().copied().collect();
-
     shortest(code)
 }
 
@@ -49,7 +38,6 @@ fn shortest(code: Vec<char>) -> usize {
                 if same {
                     break;
                 }
-                
             }
             if !same {
                     break;
