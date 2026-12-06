@@ -6,7 +6,7 @@ fn part1(input: &str) -> i64 {
     .split_whitespace()
     .map(|part| part.trim_matches(|c| c == '[' || c == ']'))
     .collect();
-    println!("{:?}", instructions); 
+    //println!("{:?}", instructions); 
     let mut starting_pos: Vec<&str> = Vec::new();
 
     for i in instructions.clone() {
@@ -44,7 +44,7 @@ fn part1(input: &str) -> i64 {
             }
         }
     }
-    println!("{:?}", solutions);
+    //println!("{:?}", solutions);
 
     solutions.iter().sum()
 }
@@ -54,7 +54,7 @@ fn part2(input: &str) -> i64 {
     .split_whitespace()
     .map(|part| part.trim_matches(|c| c == '[' || c == ']'))
     .collect();
-    println!("{:?}", instructions); 
+    //println!("{:?}", instructions); 
     let mut solutions:Vec<i64> = Vec::new();
     solutions.push(0);
 
@@ -73,7 +73,7 @@ fn part2(input: &str) -> i64 {
     for s in solutions.clone() {
         solutions = run_all_instructions(s, instructions.clone(), solutions.clone());
     }
-    println!("{:?}", solutions);
+    //println!("{:?}", solutions);
 
     solutions.iter().sum()
 }
